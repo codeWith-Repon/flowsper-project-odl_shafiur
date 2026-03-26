@@ -12,12 +12,12 @@
 //
 // NOTE: Contacts, opportunities, conversations, and messages
 //       are loaded directly from GoHighLevel API - not stored in MongoDB.
-
+require('dotenv').config({ path: '.env.local' });
 const { MongoClient } = require('mongodb');
 const bcrypt = require('bcryptjs');
 const { randomUUID } = require('crypto');
 
-const MONGODB_URI = "mongodb+srv://mongodb:mongodb@cluster0.re9rvsm.mongodb.net/Flowsper?appName=Cluster0";
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017';
 const MONGODB_DB = process.env.MONGODB_DB || 'flowsper';
 
 async function init() {
